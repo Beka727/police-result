@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>University Result Portal</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="header">
+    <div class="header-brand">
+      <img src="logo.png" alt="University logo" class="header-logo">
+      <h1>Ethiopia police university</h1>
+    </div>
+    <p>Check your semester result quickly</p>
+  </header>
+
+  <main class="container">
+    <section class="card">
+      <h2>Search Result</h2>
+      <form id="resultForm" class="form">
+        <label for="studentId">Student ID</label>
+        <input id="studentId" type="text" placeholder="UGR/1234/15" required>
+
+        <label for="semester">Semester</label>
+        <select id="semester" required>
+          <option value="">Select semester</option>
+          <option value="1">Semester 1</option>
+          <option value="2">Semester 2</option>
+        </select>
+
+        <button type="submit">View Result</button>
+      </form>
+    </section>
+
+    <section class="card result-card">
+      <h2>Result</h2>
+      <div id="resultOutput" class="result-output">
+        <p>No result loaded yet.</p>
+      </div>
+    </section>
+
+    <section class="card admin-card">
+      <h2>Admin Panel</h2>
+
+      <form id="adminLoginForm" class="form">
+        <label for="adminUsername">Username</label>
+        <input id="adminUsername" type="text" placeholder="Admin username" required>
+
+        <label for="adminPassword">Password</label>
+        <input id="adminPassword" type="password" placeholder="Admin password" required>
+
+        <button type="submit">Login as Admin</button>
+      </form>
+      <p id="loginMessage" class="hint"></p>
+
+      <div id="adminProtected" class="hidden">
+        <button id="logoutButton" type="button" class="secondary-button">Logout</button>
+        <p class="hint">Add one course result manually</p>
+        <form id="adminForm" class="form">
+          <label for="adminStudentId">Student ID</label>
+          <input id="adminStudentId" type="text" placeholder="UGR/1234/15" required>
+
+          <label for="adminName">Student Name</label>
+          <input id="adminName" type="text" placeholder="Student full name" required>
+
+          <label for="adminSemester">Semester</label>
+          <select id="adminSemester" required>
+            <option value="">Select semester</option>
+            <option value="1">Semester 1</option>
+            <option value="2">Semester 2</option>
+          </select>
+
+          <label for="adminCourse">Course</label>
+          <input id="adminCourse" type="text" placeholder="Mathematics I" required>
+
+          <label for="adminGrade">Grade</label>
+          <input id="adminGrade" type="text" placeholder="A, B+, C..." required>
+
+          <label for="adminPoint">Point</label>
+          <input id="adminPoint" type="number" min="0" max="4" step="0.1" placeholder="4.0" required>
+
+          <button type="submit">Save Result</button>
+        </form>
+        <p id="adminMessage" class="hint"></p>
+
+        <h2>Bulk Upload (Excel)</h2>
+        <p class="hint">Columns: studentId, name, semester, course, grade, point</p>
+        <form id="uploadForm" class="form">
+          <label for="excelFile">Excel file (.xlsx, .xls, .csv)</label>
+          <input id="excelFile" type="file" accept=".xlsx,.xls,.csv" required>
+          <button type="submit">Upload File</button>
+        </form>
+        <p id="uploadMessage" class="hint"></p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>&copy; 2026 University Result System</p>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/xlsx/dist/xlsx.full.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

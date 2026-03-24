@@ -1,0 +1,157 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f4f7fb;
+  color: #1f2937;
+}
+
+.header {
+  background: linear-gradient(120deg, #14532d, #166534);
+  color: #fff;
+  text-align: center;
+  padding: 30px 16px;
+}
+
+.header-brand {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.header-logo {
+  width: 60px;
+  height: 60px;
+  object-fit: contain;
+}
+
+.header h1 {
+  margin: 0 0 6px;
+}
+
+.header p {
+  margin: 0;
+  opacity: 0.95;
+}
+
+.container {
+  max-width: 1000px;
+  margin: 24px auto;
+  padding: 0 16px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 16px;
+}
+
+.card {
+  background: #fff;
+  border-radius: 12px;
+  padding: 18px;
+  box-shadow: 0 10px 24px rgba(9, 30, 66, 0.09);
+}
+
+.card h2 {
+  margin-top: 0;
+}
+
+.form {
+  display: grid;
+  gap: 10px;
+}
+
+.form label {
+  font-weight: 600;
+}
+
+.form input,
+.form select,
+.form button {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid #d4dbe5;
+  font-size: 15px;
+}
+
+.form button {
+  border: none;
+  background: #166534;
+  color: #fff;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.form button:hover {
+  background: #14532d;
+}
+
+.secondary-button {
+  border: 1px solid #d4dbe5;
+  background: #fff;
+  color: #1f2937;
+  font-weight: 600;
+  cursor: pointer;
+  margin-bottom: 10px;
+}
+
+.secondary-button:hover {
+  background: #f2f4f7;
+}
+
+.result-output p {
+  margin: 8px 0;
+}
+
+.hint {
+  color: #4b5563;
+  font-size: 14px;
+  margin: 6px 0 0;
+}
+
+.result-list {
+  margin-top: 10px;
+  border-collapse: collapse;
+  width: 100%;
+}
+
+.result-list th,
+.result-list td {
+  border: 1px solid #e3e9f2;
+  text-align: left;
+  padding: 8px;
+}
+
+.result-list th {
+  background: #eff4fc;
+}
+
+.footer {
+  text-align: center;
+  padding: 18px;
+  color: #6b7280;
+}
+
+.hidden {
+  display: none;
+}
+
+@media (max-width: 600px) {
+  .header-brand {
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .header-logo {
+    width: 52px;
+    height: 52px;
+  }
+
+  .header h1 {
+    margin: 0;
+    font-size: 24px;
+  }
+}
